@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>❤️ Para Você-Eu te Amo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #e75480;
+            --secondary: #d95a7e;
+            --light: #ffd1dc;
+            --lighter: #ffb6c1;
+            --text: #333;
+            --text-light: #666;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--light) 0%, var(--lighter) 100%);
+            min-height: 100vh;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--light) 0%, var(--lighter) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: fadeOut 2.5s ease-in-out forwards;
+        }
+
+        @keyframes fadeOut {
+            0% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { opacity: 0; pointer-events: none; }
+        }
+
+        .heart-pulse {
+            font-size: 80px;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 20px;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .nav-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--light), var(--lighter));
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(231, 84, 128, 0.3);
+        }
+
+        .nav-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .section.active {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 40px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Home Section */
+        .home-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .home-content {
+            max-width: 600px;
+        }
+
+        .home-content h1 {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .home-content p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        .counter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .counter-box {
+            background: rgba(255, 255, 255, 0.7);
+            border: 2px solid var(--primary);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .counter-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .counter-label {
+            font-size: 0.85rem;
+            color: var(--secondary);
+            margin-top: 8px;
+        }
+
+        /* Cartas Section */
+        .cartas-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .envelope {
+            perspective: 1000px;
+            cursor: pointer;
+            height: 300px;
+        }
+
+        .envelope-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .envelope.opened .envelope-inner {
+            transform: rotateY(180deg);
+        }
+
+        .envelope-front,
+        .envelope-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .envelope-front {
+            background: linear-gradient(135deg, #fff5f7, #ffe8f0);
+            border: 2px solid var(--primary);
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .envelope-front.unread {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .envelope-icon {
+            font-size: 3rem;
+        }
+
+        .envelope-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary);
+            text-align: center;
+        }
+
+        .envelope-back {
+            background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+            transform: rotateY(180deg);
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .carta-content {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--text);
+            text-align: justify;
+        }
+
+        .envelope-status {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.5rem;
+        }
+
+        /* Quiz Section */
+        .quiz-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .quiz-question {
+            margin-bottom: 30px;
+        }
+
+        .quiz-question h3 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 12px;
+        }
+
+        .quiz-option {
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary);
+            background: rgba(231, 84, 128, 0.05);
+        }
+
+        .quiz-option.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .quiz-option.correct {
+            background: #4caf50;
+            color: white;
+            border-color: #4caf50;
+        }
+
+        .quiz-option.incorrect {
+            background: #f44336;
+            color: white;
+            border-color: #f44336;
+        }
+
+        .quiz-progress {
+            width: 100%;
+            height: 8px;
+            background: #ddd;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .quiz-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+        }
+
+        .quiz-heart {
+            font-size: 2rem;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .quiz-result {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--light), var(--lighter));
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .quiz-result h2 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .quiz-result p {
+            font-size: 1.1rem;
+            color: var(--text);
+        }
+
+        /* Acampamento Section */
+        .acampamento-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .campfire-scene {
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .campfire {
+            font-size: 4rem;
+            animation: flicker 0.5s infinite alternate;
+            margin-bottom: 20px;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-1deg); }
+            100% { transform: scale(1.05) rotate(1deg); }
+        }
+
+        .marshmallows {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 30px 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .marshmallow {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .marshmallow:hover {
+            transform: scale(1.1);
+        }
+
+        .marshmallow.toasted {
+            background: #d4a574;
+            animation: toast 0.5s ease;
+        }
+
+        @keyframes toast {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .daily-text {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .daily-text h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+        }
+
+        .daily-text p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--text);
+            text-align: justify;
+        }
+
+        .voice-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .voice-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            background: var(--primary);
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .voice-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        /* Admin Modal */
+        .admin-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .admin-modal.active {
+            display: flex;
+        }
+
+        .admin-content {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            width: 100%;
+        }
+
+        .admin-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .admin-tab {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-light);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .admin-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .admin-form {
+            display: none;
+        }
+
+        .admin-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, var(--light), var(--lighter));
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--secondary);
+            margin-top: 5px;
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .home-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .counter-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cartas-container {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .campfire {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <div class="heart-pulse">❤️</div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-title">❤️ Para Você</div>
+            <div class="nav-buttons">
+                <button class="nav-btn active" onclick="showSection('home')">Home</button>
+                <button class="nav-btn" onclick="showSection('cartas')">💌 Cartas</button>
+                <button class="nav-btn" onclick="showSection('quiz')">📝 Quiz</button>
+                <button class="nav-btn" onclick="showSection('acampamento')">🏕️ Acampamento</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section class="section home-section active" id="home">
+        <div class="home-content">
+            <h1>❤️ Para Você ❤️</h1>
+            <p>Ao nosso amor</p>
+            <p class="date-info">Juntos desde 3 de dezembro de 2025 às 23:43</p>
+            
+            <div class="counter-grid">
+                <div class="counter-box">
+                    <div class="counter-number" id="days">0</div>
+                    <div class="counter-label">Dias</div>
+                </div>
+                <div class="counter-box">
+                    <div class="counter-number" id="hours">0</div>
+                    <div class="counter-label">Horas</div>
+                </div>
+                <div class="counter-box">
+                    <div class="counter-number" id="minutes">0</div>
+                    <div class="counter-label">Minutos</div>
+                </div>
+                <div class="counter-box">
+                    <div class="counter-number" id="seconds">0</div>
+                    <div class="counter-label">Segundos</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cartas Section -->
+    <section class="section" id="cartas">
+        <h2 class="section-title">💌 Cartas</h2>
+        <div class="cartas-container" id="cartasContainer"></div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section class="section" id="quiz">
+        <h2 class="section-title">📝 Quiz</h2>
+        <div class="quiz-container">
+            <div id="quizContent"></div>
+        </div>
+    </section>
+
+    <!-- Acampamento Section -->
+    <section class="section" id="acampamento">
+        <h2 class="section-title">🏕️ Acampamento</h2>
+        <div class="acampamento-container">
+            <div class="campfire-scene">
+                <div class="stars" id="stars"></div>
+                <div class="campfire">🔥</div>
+                <p style="color: white; font-size: 1.2rem; position: relative; z-index: 10;">Bem-vinda ao acampamento!</p>
+                <div class="marshmallows" id="marshmallows"></div>
+            </div>
+            <div class="daily-text" id="dailyText"></div>
+        </div>
+    </section>
+
+    <!-- Admin Modal -->
+    <div class="admin-modal" id="adminModal">
+        <div class="admin-content">
+            <button class="admin-close" onclick="closeAdmin()">✕</button>
+            <h2>Painel Administrativo</h2>
+            
+            <div class="admin-stats" id="adminStats"></div>
+            
+            <div class="admin-tabs">
+                <button class="admin-tab active" onclick="switchAdminTab('cartas')">Cartas</button>
+                <button class="admin-tab" onclick="switchAdminTab('textos')">Textos</button>
+                <button class="admin-tab" onclick="switchAdminTab('quiz')">Quiz</button>
+            </div>
+
+            <!-- Cartas Form -->
+            <div class="admin-form active" id="cartasForm">
+                <h3>Adicionar Nova Carta</h3>
+                <div class="form-group">
+                    <label>Título</label>
+                    <input type="text" id="cartaTitulo" placeholder="Título da carta">
+                </div>
+                <div class="form-group">
+                    <label>Conteúdo</label>
+                    <textarea id="cartaConteudo" placeholder="Escreva sua carta aqui..."></textarea>
+                </div>
+                <button class="btn-primary" onclick="adicionarCarta()">Adicionar Carta</button>
+            </div>
+
+            <!-- Textos Form -->
+            <div class="admin-form" id="textosForm">
+                <h3>Adicionar Texto de Acampamento</h3>
+                <div class="form-group">
+                    <label>Título</label>
+                    <input type="text" id="textoTitulo" placeholder="Título do texto">
+                </div>
+                <div class="form-group">
+                    <label>Conteúdo</label>
+                    <textarea id="textoConteudo" placeholder="Escreva a história aqui..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Data de Disponibilização</label>
+                    <input type="date" id="textoData">
+                </div>
+                <button class="btn-primary" onclick="adicionarTexto()">Adicionar Texto</button>
+            </div>
+
+            <!-- Quiz Form -->
+            <div class="admin-form" id="quizForm">
+                <h3>Gerenciar Perguntas do Quiz</h3>
+                <p>Total de perguntas: <strong id="totalPerguntas">5</strong></p>
+                <button class="btn-primary" onclick="resetarQuiz()" style="background: #f44336;">Resetar Quiz</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============ DATABASE ============
+        const database = {
+            cartas: [
+                {
+                    id: 1,
+                    titulo: "Meu Amor",
+                    conteudo: "Meu amor, às vezes eu paro e nem acredito no tamanho do que eu sinto por você. É até difícil explicar como cabe tanto amor aqui dentro. Dói não poder te ver agora, essa distância é o nosso maior desafio, mas eu sigo sonhando acordado com o dia em que vou tocar seu rosto e sentir seu cabelo de baby-liss entre meus dedos.(Terminando no proxima carta)",
+                    data_criacao: new Date().toISOString(),
+                    ativa: true
+                },
+                {
+                    id: 2,
+                    titulo: "Parte 2 (Meu Amor)",
+                    conteudo: "Às vezes me pergunto se tudo seria diferente se morássemos na mesma cidade... se você me ignoraria pela idade ou se a gente já estaria junto. Mas quer saber? Não quero mais pensar no 'se'. Quero focar no nosso futuro. Quero que esse site fique no ar até o dia do nosso primeiro encontro, pra gente gravar tudo e completar nossa linha cronológica. Imagina a gente mostrando isso pros nossos filhos um dia? 100 dias parecem pouco no papel, mas com você eu vivi uma vida inteira neles. Me perdoa por aquele dia que terminamos; hoje sei que meu lugar é do seu lado. Te amo, minha bebezuda!",
+                    data_criacao: new Date().toISOString(),
+                    ativa: true
+                },
+                {
+                    id: 3,
+                    titulo: "Para Sempre",
+                    conteudo: "Prometo estar ao seu lado em cada momento, nas alegrias e nos desafios. Você é meu tudo e sempre será.",
+                    data_criacao: new Date().toISOString(),
+                    ativa: true
+                }
+            ],
+            textos_acampamento: [
+                {
+                    id: 1,
+                    titulo: "Amor",
+                    conteudo: "você tem um poder sobre mim que chega a ser covardia. Um simples 'oi' seu no WhatsApp ou um áudio me chamando de 'neném' já desarmam qualquer marra que eu tente ter. Sou totalmente rendido por essa morceguinha que manda em tudo aqui dentro e me deixa bobo só de olhar uma foto. Te amo demais, minha gostosa!",
+                    data_disponivel: new Date().toISOString(),
+                    dias_para_liberar: 0
+                },
+                {
+                    id: 2,
+                    titulo: "O poder que vc tem",
+                    conteudo: "Alice, seu brilho é o que me guia, Minha morceguinha, minha doce agonia. É fácil te amar, é vício te querer, Sou louco por tudo o que vem de você. Basta um neném pra eu ficar rendido, Pelo seu jeito, sou sempre vencido. Pode o mundo girar e o tempo passar, Meu único vício é sempre te amar.",
+                    data_disponivel: new Date(Date.now() + 86400000).toISOString(),
+                    dias_para_liberar: 1
+                }
+            ],
+            quiz_perguntas: [
+                {
+                    id: 1,
+                    pergunta: "qual a cor do meu pau?",
+                    alternativas: ["Azul", "Vermelho", "Preto", "Verde"],
+                    resposta_correta: 3,
+                    categoria: "sobre_mim"
+                },
+                {
+                    id: 2,
+                    pergunta: "qual o nome que dei pros seus peitos?",
+                    alternativas: ["gigantes", "peitao", "esquerdo, direito", "irmas"],
+                    resposta_correta: 4,
+                    categoria: "relacionamento"
+                },
+                {
+                    id: 3,
+                    pergunta: "quando vc percebeu que me amava?",
+                    alternativas: ["pelo meu pau?", "conversando?", "outra coisa manda no zap", "destino?"],
+                    resposta_correta: 0,
+                    categoria: "sobre_mim"
+                },
+                {
+                    id: 4,
+                    pergunta: "Data da nossa primeira conversa?",
+                    alternativas: ["12/03/2025", "12/06/2025", "10/01/2024", "05/12/2023"],
+                    resposta_correta: 1,
+                    categoria: "relacionamento"
+                },
+                {
+                    id: 5,
+                    pergunta: "quando me traiu?",
+                    alternativas: ["nunca", "nunca", "nunca", "nunca"],
+                    resposta_correta: 2,
+                    categoria: "relacionamento"
+                }
+            ]
+        };
+
+        // ============ STORAGE ============
+        function saveDatabase() {
+            localStorage.setItem('database', JSON.stringify(database));
+        }
+
+        function loadDatabase() {
+            const saved = localStorage.getItem('database');
+            if (saved) {
+                Object.assign(database, JSON.parse(saved));
+            }
+        }
+
+        function getUserId() {
+            let userId = localStorage.getItem('userId');
+            if (!userId) {
+                userId = 'user_' + Math.random().toString(36).substr(2, 9);
+                localStorage.setItem('userId', userId);
+            }
+            return userId;
+        }
+
+        function getUserData() {
+            const userId = getUserId();
+            let userData = JSON.parse(localStorage.getItem('userData') || '{}');
+            if (!userData[userId]) {
+                userData[userId] = {
+                    cartas_abertas: [],
+                    quiz_tentativas: 0,
+                    quiz_acertos: 0,
+                    textos_lidos: [],
+                    ultima_visita: new Date().toISOString()
+                };
+            }
+            userData[userId].ultima_visita = new Date().toISOString();
+            localStorage.setItem('userData', JSON.stringify(userData));
+            return userData[userId];
+        }
+
+        // ============ NAVIGATION ============
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if (sectionId === 'cartas') renderCartas();
+            if (sectionId === 'quiz') renderQuiz();
+            if (sectionId === 'acampamento') renderAcampamento();
+        }
+
+        // ============ COUNTER ============
+        function updateCounter() {
+            const startDate = new Date('2025-12-03T23:43:00').getTime();
+            const now = new Date().getTime();
+            const diff = now - startDate;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours;
+            document.getElementById('minutes').textContent = minutes;
+            document.getElementById('seconds').textContent = seconds;
+        }
+
+        // ============ CARTAS ============
+        function renderCartas() {
+            const userData = getUserData();
+            const container = document.getElementById('cartasContainer');
+            container.innerHTML = '';
+
+            database.cartas.forEach(carta => {
+                const isOpen = userData.cartas_abertas.includes(carta.id);
+                const div = document.createElement('div');
+                div.className = `envelope ${isOpen ? 'opened' : ''}`;
+                
+                div.innerHTML = `
+                    <div class="envelope-inner">
+                        <div class="envelope-front ${!isOpen ? 'unread' : ''}">
+                            <div class="envelope-icon">💌</div>
+                            <div class="envelope-title">${carta.titulo}</div>
+                            <div class="envelope-status">${isOpen ? '✓' : '●'}</div>
+                        </div>
+                        <div class="envelope-back">
+                            <div class="carta-content">${carta.conteudo}</div>
+                        </div>
+                    </div>
+                `;
+
+                div.addEventListener('click', () => {
+                    div.classList.toggle('opened');
+                    if (!isOpen) {
+                        userData.cartas_abertas.push(carta.id);
+                        localStorage.setItem('userData', JSON.stringify(userData));
+                        criarConfete();
+                    }
+                });
+
+                container.appendChild(div);
+            });
+        }
+
+        // ============ QUIZ ============
+        let quizRespostas = [];
+        let quizAtual = 0;
+
+        function renderQuiz() {
+            const userData = getUserData();
+            const container = document.getElementById('quizContent');
+            
+            if (quizAtual === 0) {
+                container.innerHTML = `
+                    <div class="quiz-progress">
+                        <div class="quiz-progress-bar" style="width: 0%"></div>
+                    </div>
+                    ${database.quiz_perguntas.map((q, i) => `
+                        <div class="quiz-question" style="display: ${i === 0 ? 'block' : 'none'}" id="q${i}">
+                            <h3>${q.pergunta}</h3>
+                            <div class="quiz-options">
+                                ${q.alternativas.map((alt, j) => `
+                                    <div class="quiz-option" onclick="selecionarResposta(${i}, ${j})">${alt}</div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `).join('')}
+                    <div style="text-align: center; margin-top: 20px;">
+                        <button class="btn-primary" id="nextBtn" onclick="proximaPergunta()" style="display: none;">Próxima</button>
+                    </div>
+                `;
+                quizRespostas = new Array(database.quiz_perguntas.length).fill(null);
+            }
+        }
+
+        function selecionarResposta(perguntaIdx, respostaIdx) {
+            quizRespostas[perguntaIdx] = respostaIdx;
+            
+            document.querySelectorAll(`#q${perguntaIdx} .quiz-option`).forEach((opt, i) => {
+                opt.classList.remove('selected');
+                if (i === respostaIdx) opt.classList.add('selected');
+            });
+
+            document.getElementById('nextBtn').style.display = 'block';
+        }
+
+        function proximaPergunta() {
+            quizAtual++;
+            if (quizAtual < database.quiz_perguntas.length) {
+                document.querySelectorAll('.quiz-question').forEach(q => q.style.display = 'none');
+                document.getElementById(`q${quizAtual}`).style.display = 'block';
+                document.querySelector('.quiz-progress-bar').style.width = ((quizAtual + 1) / database.quiz_perguntas.length * 100) + '%';
+                document.getElementById('nextBtn').style.display = 'none';
+            } else {
+                finalizarQuiz();
+            }
+        }
+
+        function finalizarQuiz() {
+            const userData = getUserData();
+            let acertos = 0;
+            
+            database.quiz_perguntas.forEach((q, i) => {
+                if (quizRespostas[i] === q.resposta_correta) acertos++;
+            });
+
+            userData.quiz_tentativas++;
+            userData.quiz_acertos = acertos;
+            localStorage.setItem('userData', JSON.stringify(userData));
+
+            const mensagens = {
+                5: "Você me conhece mais que eu mesmo! 💕",
+                4: "Quase perfeita! Falta pouco 😘",
+                3: "Bom?",
+                2: "Caramba?",
+                1: "Caramba?",
+                0: "Caramba? "
+            };
+
+            const container = document.getElementById('quizContent');
+            container.innerHTML = `
+                <div class="quiz-result">
+                    <h2>Resultado: ${acertos}/5 acertos!</h2>
+                    <p>${mensagens[acertos]}</p>
+                    <div class="quiz-heart">${'❤️'.repeat(acertos)}</div>
+                    <button class="btn-primary" onclick="location.reload()" style="margin-top: 20px;">Tentar Novamente</button>
+                </div>
+            `;
+
+            criarConfete();
+        }
+
+        // ============ ACAMPAMENTO ============
+        function renderAcampamento() {
+            const userData = getUserData();
+            
+            // Gerar estrelas
+            const starsContainer = document.getElementById('stars');
+            starsContainer.innerHTML = '';
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+
+            // Marshmallows
+            const marshmallowsContainer = document.getElementById('marshmallows');
+            marshmallowsContainer.innerHTML = '';
+            for (let i = 0; i < 5; i++) {
+                const mm = document.createElement('div');
+                mm.className = 'marshmallow';
+                mm.innerHTML = '🍡';
+                mm.addEventListener('click', () => {
+                    mm.classList.add('toasted');
+                    mm.innerHTML = '🔥';
+                    mostrarMensagemCarinhosa();
+                });
+                marshmallowsContainer.appendChild(mm);
+            }
+
+            // Texto do dia
+            const hoje = new Date().toDateString();
+            const textoDisponivel = database.textos_acampamento.find(t => {
+                const dataTexto = new Date(t.data_disponivel).toDateString();
+                return dataTexto <= hoje;
+            });
+
+            const textDiv = document.getElementById('dailyText');
+            if (textoDisponivel && !userData.textos_lidos.includes(textoDisponivel.id)) {
+                textDiv.innerHTML = `
+                    <h3>${textoDisponivel.titulo}</h3>
+                    <p>${textoDisponivel.conteudo}</p>
+                    <div class="voice-controls">
+                        <button class="voice-btn" onclick="lerTexto('${textoDisponivel.conteudo}')">🔊 Ouvir História</button>
+                        <button class="voice-btn" onclick="pausarLeitura()">⏸️ Pausar</button>
+                        <button class="voice-btn" onclick="pararLeitura()">⏹️ Parar</button>
+                    </div>
+                `;
+                userData.textos_lidos.push(textoDisponivel.id);
+                localStorage.setItem('userData', JSON.stringify(userData));
+            } else {
+                textDiv.innerHTML = '<p style="text-align: center; color: #999;">Volte amanhã para uma nova história...</p>';
+            }
+        }
+
+        let utterance = null;
+
+        function lerTexto(texto) {
+            if ('speechSynthesis' in window) {
+                pararLeitura();
+                utterance = new SpeechSynthesisUtterance(texto);
+                utterance.lang = 'pt-BR';
+                utterance.rate = 1.2;
+                utterance.pitch = 1.1;
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        function pausarLeitura() {
+            if (speechSynthesis.speaking) {
+                speechSynthesis.pause();
+            }
+        }
+
+        function pararLeitura() {
+            speechSynthesis.cancel();
+        }
+
+        function mostrarMensagemCarinhosa() {
+            const mensagens = [
+                "Você é Muito especial para eu te deixar ir",
+                "Seu amor aquece meu coração",
+                "Cada coisa que eu aprendo com vc me sinto mais esperto ainda mais sobre hidrataçao kk! ✨",
+                "Você é doce!",
+                "Meu amor por você é inacabavel e que posso dizer vc e a melhor! ❤️"
+            ];
+            const msg = mensagens[Math.floor(Math.random() * mensagens.length)];
+            alert(msg);
+        }
+
+        // ============ ADMIN ============
+        function openAdmin() {
+            document.getElementById('adminModal').classList.add('active');
+            atualizarStatsAdmin();
+        }
+
+        function closeAdmin() {
+            document.getElementById('adminModal').classList.remove('active');
+        }
+
+        function switchAdminTab(tab) {
+            document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.admin-form').forEach(f => f.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tab + 'Form').classList.add('active');
+        }
+
+        function atualizarStatsAdmin() {
+            const allUserData = JSON.parse(localStorage.getItem('userData') || '{}');
+            const cartasAbertas = Object.values(allUserData).reduce((sum, u) => sum + u.cartas_abertas.length, 0);
+            
+            document.getElementById('adminStats').innerHTML = `
+                <div class="stat-box">
+                    <div class="stat-number">${Object.keys(allUserData).length}</div>
+                    <div class="stat-label">Visitantes</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">${cartasAbertas}</div>
+                    <div class="stat-label">Cartas Abertas</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">${database.cartas.length}</div>
+                    <div class="stat-label">Total de Cartas</div>
+                </div>
+            `;
+        }
+
+        function adicionarCarta() {
+            const titulo = document.getElementById('cartaTitulo').value;
+            const conteudo = document.getElementById('cartaConteudo').value;
+
+            if (!titulo || !conteudo) {
+                alert('Preencha todos os campos!');
+                return;
+            }
+
+            database.cartas.push({
+                id: Math.max(...database.cartas.map(c => c.id), 0) + 1,
+                titulo,
+                conteudo,
+                data_criacao: new Date().toISOString(),
+                ativa: true
+            });
+
+            saveDatabase();
+            document.getElementById('cartaTitulo').value = '';
+            document.getElementById('cartaConteudo').value = '';
+            alert('Carta adicionada com sucesso!');
+        }
+
+        function adicionarTexto() {
+            const titulo = document.getElementById('textoTitulo').value;
+            const conteudo = document.getElementById('textoConteudo').value;
+            const data = document.getElementById('textoData').value;
+
+            if (!titulo || !conteudo || !data) {
+                alert('Preencha todos os campos!');
+                return;
+            }
+
+            database.textos_acampamento.push({
+                id: Math.max(...database.textos_acampamento.map(t => t.id), 0) + 1,
+                titulo,
+                conteudo,
+                data_disponivel: new Date(data).toISOString(),
+                dias_para_liberar: 0
+            });
+
+            saveDatabase();
+            document.getElementById('textoTitulo').value = '';
+            document.getElementById('textoConteudo').value = '';
+            document.getElementById('textoData').value = '';
+            alert('Texto adicionado com sucesso!');
+        }
+
+        function resetarQuiz() {
+            if (confirm('Tem certeza que deseja resetar o quiz?')) {
+                const userData = getUserData();
+                userData.quiz_tentativas = 0;
+                userData.quiz_acertos = 0;
+                localStorage.setItem('userData', JSON.stringify(userData));
+                quizAtual = 0;
+                alert('Quiz resetado!');
+            }
+        }
+
+        // ============ EFEITOS ============
+        function criarConfete() {
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-10px';
+                confetti.style.background = ['#e75480', '#ffb6c1', '#ffd1dc'][Math.floor(Math.random() * 3)];
+                confetti.style.animation = `fall ${2 + Math.random() * 1}s linear forwards`;
+                document.body.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        // CSS para animação de confete
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                to {
+                    transform: translateY(100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // ============ KEYBOARD SHORTCUT ============
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'p' || e.key === 'P') {
+                openAdmin();
+            }
+        });
+
+        // ============ INIT ============
+        loadDatabase();
+        updateCounter();
+        setInterval(updateCounter, 1000);
+        getUserId();
+
+        // Close modal on outside click
+        document.getElementById('adminModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('adminModal')) {
+                closeAdmin();
+            }
+        });
+    </script>
+</body>
+</html>

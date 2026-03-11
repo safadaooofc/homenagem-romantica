@@ -1,0 +1,12 @@
+{
+  "name": "romantica",
+  "main": "server.js",
+  "memory": 1000,
+  "api": true,
+  "apt": [],
+  "buildScript": "",
+  "startScript": "npm start",
+  "type": "site",
+  "id": "meuamoreuteamo.discloud.app"
+
+}

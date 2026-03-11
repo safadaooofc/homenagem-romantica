@@ -1,0 +1,16 @@
+{
+  "name": "homenagem-romantica",
+  "version": "1.0.0",
+  "description": "Site de homenagem romântica",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["romance", "homenagem"],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": "18.x"
+  }
+}
